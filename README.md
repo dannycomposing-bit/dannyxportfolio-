@@ -28,7 +28,6 @@ Use **MP4 (H.264 + AAC)** for broad browser support. Keep it under ~50 MB if pos
 3. In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions** or **Deploy from branch** → `main` / `/ (root)`.
 4. Your site will be at `https://<username>.github.io/<repo>/`.
 
-**Note:** `audio/sirens-no-1.wav` is large (~81 MB). GitHub allows files under 100 MB, but visitors may wait on first play. Consider exporting an MP3 version later to shrink the repo.
 
 ## Contact
 
