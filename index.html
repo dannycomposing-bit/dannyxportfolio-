@@ -510,6 +510,27 @@
   }
   .pill::before{content:'#';color:var(--acid-dim);}
 
+  /* ---------- LIVE PERFORMANCES ---------- */
+  .live-grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:64px;
+    align-items:start;
+  }
+  @media (max-width:820px){ .live-grid{grid-template-columns:1fr;gap:40px;} }
+  .live-text p{color:var(--text-dim);font-size:15px;margin-bottom:18px;max-width:560px;}
+  .live-text p:first-child{color:var(--text);font-size:17px;}
+  .live-panel{
+    border:1px solid var(--line);
+    background:var(--bg-panel);
+    padding:28px;
+    transition:border-color 0.3s ease;
+  }
+  .live-panel:hover{border-color:var(--acid-dim);}
+  .live-panel .spec-row{gap:16px;}
+  .live-panel .spec-row span:last-child{text-align:right;}
+  .live-btn{width:100%;justify-content:center;text-align:center;margin-top:24px;}
+
   /* ---------- ABOUT ---------- */
   .about-grid{
     display:grid;
@@ -793,7 +814,6 @@
       <a href="#work">Work</a>
       <a href="#about">About</a>
       <a href="#services">Services</a>
-      <a href="#reel">Reel</a>
       <a href="#contact">Contact</a>
       <a href="#contact">Hire</a>
     </div>
@@ -809,7 +829,6 @@
     <p class="hero-sub">Danial Ekteshafy — scores and tracks built where electronic precision meets human weight: EDM, rock, and metal, grounded in deep ambient. Existential, deliberate, unresolved on purpose.</p>
     <div class="hero-cta">
       <a href="#work" class="btn btn-primary">▶ View work</a>
-      <a href="#reel" class="btn btn-ghost">Listen to reel</a>
     </div>
     <div class="hero-meta">
       <div><b>Based</b>Available worldwide / remote</div>
@@ -834,6 +853,57 @@
   </div>
 </section>
 
+<!-- ================= LIVE PERFORMANCES ================= -->
+<section class="section" id="live">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-label">On Stage</div>
+        <h2 class="section-title">Live Performances</h2>
+      </div>
+    </div>
+
+    <div class="live-grid reveal">
+      <div class="live-text">
+        <p>Throughout my musical journey, I have performed in various settings, from small gigs in cafés and informal gatherings to other live performance experiences.</p>
+        <p>Among these, two performances stand out as highlights of my live experience — one in my hometown of Rasht and the other in Tehran.</p>
+        <p>The Tehran performance was a particularly memorable experience, where I performed as a guitarist in a cover band dedicated to the music of Swedish progressive metal band Opeth. The show featured live renditions of selected tracks from the band's repertoire and remains one of the most significant highlights of my live performance journey.</p>
+      </div>
+
+      <div class="live-panel">
+        <div class="spec-block" style="margin-bottom:0;">
+          <h4>Highlights</h4>
+          <div class="spec-list">
+            <div class="spec-row"><span>Tehran</span><span>Guitarist, Opeth cover band</span></div>
+            <div class="spec-row"><span>Rasht</span><span>Hometown performance</span></div>
+          </div>
+        </div>
+        <a class="btn btn-primary live-btn" href="https://drive.google.com/drive/folders/1hkp9f_nmbLkR5UPS0TSInVXhObGMjMXd?usp=sharing" target="_blank" rel="noopener noreferrer">▶ Watch Live Performance Videos</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DJ EXPERIENCE ================= -->
+<section class="section" id="dj">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-label">Behind the Decks</div>
+        <h2 class="section-title">DJ Experience</h2>
+      </div>
+    </div>
+
+    <div class="live-grid reveal">
+      <div class="live-text">
+        <p>Alongside my experience as a guitarist, I have also spent several years performing as a DJ in various venues, including lounge cafés and other settings.
+          These experiences allowed me to explore different musical styles, develop my approach to music selection, and create engaging atmospheres through live DJ sets.</p>
+        <p>These experiences allowed me to explore different musical styles, develop my approach to music selection, and create engaging atmospheres through live DJ sets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= ABOUT ================= -->
 <section class="section" id="about">
   <div class="glow-blob" style="top:-120px;right:-100px;"></div>
@@ -850,6 +920,12 @@
         <p>Danial Ekteshafy is a composer working at the intersection of electronic precision and physical weight — writing music that treats dread, doubt, and clarity as textures to be mixed, not themes to be illustrated.</p>
         <p>The work draws on EDM's rhythmic fracture, rock's structural logic, and modern metal's density, held together by long ambient beds underneath. The aim is always the same: something that sounds inevitable, not decorated.</p>
         <p>Composing first, with editing and mixing as extensions of the same instinct — shaping a piece until nothing is left that isn't doing something.</p>
+        <p>My musical taste is rooted in a wide range of genres, with a particular fascination for progressive and modern metal, experimental electronic music, and unconventional rhythmic structures.</p>
+        <p>I draw inspiration from bands such as TesseracT, Periphery, Opeth, Leprous, Animals as Leaders, Meshuggah, and Gojira, as well as the rhythmic complexity and polyrhythmic approaches found in bands like Tool and Meshuggah.</p>
+        <p>I have a strong appreciation for intricate time signatures, complex grooves, shifting rhythmic patterns, and unconventional musical arrangements — elements that make progressive music particularly fascinating to me.</p>
+        <p>Beyond metal and rock, I am deeply interested in IDM, Glitch, Experimental Electronic, Drum &amp; Bass, and Ambient music. Artists such as Mr. Bill have influenced my appreciation for intricate sound design, electronic textures, and experimental production.</p>
+        <p>My interests also extend to Classical music, Jazz Fusion, Math Rock, and atmospheric soundscapes.</p>
+        <p>Ultimately, I am drawn to music that challenges conventional structures, explores unusual sonic territories, and balances technical complexity with emotion, atmosphere, and creativity.</p>
       </div>
 
       <div>
@@ -907,26 +983,6 @@
   </div>
 </section>
 
-<!-- ================= REEL ================= -->
-<section class="section" id="reel">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <div class="section-label">Reel</div>
-        <div class="section-title">Montage reel</div>
-      </div>
-    </div>
-    <div class="reel reveal" id="reelBox">
-      <video id="reelVideo" preload="metadata" playsinline>
-        <source src="media/Trip1.mp4" type="video/mp4">
-      </video>
-      <canvas id="reel-scope"></canvas>
-      <button type="button" class="reel-play" id="reelPlay" aria-label="Play reel">▶</button>
-      <div class="reel-label" id="reelLabel">Portfolio reel — press play</div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= CONTACT ================= -->
 <section class="section" id="contact">
   <div class="glow-blob" style="bottom:-160px;left:-80px;animation-delay:-6s;"></div>
@@ -960,18 +1016,29 @@
 /* ================= PROJECT DATA ================= */
 const projects = [
   {
-    title: "Tesseract",
-    type: "Electronic/Guitar",
-    role: "Composer / Mixer",
+    title: "Try Try Try",
+    type: "Ambient / Electronic / D&B / Metal",
+    role: "Composer",
+    year: "2025",
+    audio: "audio/try-try-try.mp3",
+    tags: ["ambient","EDM","atmospheric electronic","drum and bass"],
+    brief: "A reminder that progress doesn't require perfection; even the smallest effort, just 1% every day, can gradually transform your life, as long as you never stop trying.",
+    work: "Writing, editing, and production.",
+    tools: ["Ableton Live", "Guitar rig", "Ozone" , "aberrant dsp"]
+  },
+  {
+    title: "Zero Hour",
+    type: "Dark Ambient",
+    role: "Composer",
     year: "2026",
     bpm: "—",
     key: "—",
     duration: "—",
-    audio: "audio/tesseract.wav",
-    tags: ["electronic","original", "Guitar"],
-    brief: "Humanity's endless greed and obsession with progress are turning the planet we call home into its own grave.",
-    work: "Full composition, sound design, and mix from scratch.",
-    tools: ["Ableton Live", ]
+    audio: "audio/zero-hour.mp3",
+    tags: ["dark ambient","original"],
+    brief: "The final moment before everything collapses, where time stands still, darkness takes over, and reality dissolves into an unsettling silence between existence and oblivion.",
+    work: "Composition, editing, and master-ready mix.",
+    tools: ["Ableton Live", "Xfer Serum"]
   },
   {
     title: "Mystery",
@@ -988,19 +1055,35 @@ const projects = [
     tools: ["Ableton Live", "Valhalla", "Soundtoys"]
   },
   {
-    title: "Zero Hour",
-    type: "Dark Ambient",
+    title: "Tesseract",
+    type: "Electronic/Guitar",
     role: "Composer / Mixer",
     year: "2026",
     bpm: "—",
     key: "—",
     duration: "—",
-    audio: "audio/zero-hour.mp3",
-    tags: ["dark ambient","original"],
-    brief: "The final moment before everything collapses, where time stands still, darkness takes over, and reality dissolves into an unsettling silence between existence and oblivion.",
-    work: "Composition, editing, and master-ready mix.",
-    tools: ["Ableton Live", "Xfer Serum"]
+    audio: "audio/tesseract.wav",
+    tags: ["electronic","original", "Guitar"],
+    brief: "Humanity's endless greed and obsession with progress are turning the planet we call home into its own grave.",
+    work: "Full composition, sound design, and mix from scratch.",
+    tools: ["Ableton Live", ]
   },
+
+    {
+      title: "Get Off the TV",
+      type: "EDM , Guitar",
+      role: "Composer / Mixer",
+      year: "2024",
+      bpm: "—",
+      key: "—",
+      duration: "—",
+      audio: "audio/get-off-the-tv-dad.mp3",
+      tags: ["songwriting","original","mix"],
+      brief: "A reflection on how endless exposure to negative news, fear, and media manipulation slowly poisons our minds, stealing our peace, distorting reality, and turning everyday life into a cycle of anxiety.",
+      work: "Full song production and mix.",
+      tools: ["Ableton Live", "FabFilter" , "aberrant dsp"]
+    },
+
   {
     title: "Sirens No. 1",
     type: "Sound Design / ambient",
@@ -1014,35 +1097,8 @@ const projects = [
     brief: "Alarm textures and harmonic dread layered into a long-form cue — useful as a reference for tension scoring.",
     work: "structure, and mix.",
     tools: ["Ableton Live", "Kontakt", "FabFilter"]
-  },
-  {
-    title: "Try Try Try",
-    type: "Math Rock / Electronic",
-    role: "Composer / Editor",
-    year: "2025",
-    bpm: "—",
-    key: "—",
-    duration: "—",
-    audio: "audio/try-try-try.mp3",
-    tags: ["ambient","EDM","atmospheric electronic","drum and bass"],
-    brief: "A reminder that progress doesn't require perfection; even the smallest effort, just 1% every day, can gradually transform your life, as long as you never stop trying.",
-    work: "Writing, editing, and production.",
-    tools: ["Ableton Live", "Guitar rig", "Ozone" , "aberrant dsp"]
-  },
-  {
-    title: "Get Off the TV, Dad",
-    type: "EDM , Guitar",
-    role: "Composer / Mixer",
-    year: "2024",
-    bpm: "—",
-    key: "—",
-    duration: "—",
-    audio: "audio/get-off-the-tv-dad.mp3",
-    tags: ["songwriting","original","mix"],
-    brief: "A reflection on how endless exposure to negative news, fear, and media manipulation slowly poisons our minds, stealing our peace, distorting reality, and turning everyday life into a cycle of anxiety.",
-    work: "Full song production and mix.",
-    tools: ["Ableton Live", "FabFilter" , "aberrant dsp"]
   }
+
 ];
 
 const sharedAudio = new Audio();
