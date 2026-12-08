@@ -1102,9 +1102,14 @@ const projects = [
 ];
 
 const sharedAudio = new Audio();
-sharedAudio.preload = 'metadata';
+sharedAudio.preload = 'none';
 let activePlayCard = null;
 let activePlayBtn = null;
+let suppressPauseUi = false;
+
+function resolveMediaUrl(path){
+  return new URL(path, document.baseURI).href;
+}
 
 function formatTime(seconds){
   if (!Number.isFinite(seconds) || seconds < 0) return '—';
@@ -1113,7 +1118,12 @@ function formatTime(seconds){
   return `${m}:${String(s).padStart(2, '0')}`;
 }
 
-function stopActiveCard(){
+function stopActiveCard({ pauseAudio = false } = {}){
+  if (pauseAudio && !sharedAudio.paused) {
+    suppressPauseUi = true;
+    sharedAudio.pause();
+    suppressPauseUi = false;
+  }
   if (activePlayCard) {
     activePlayCard.classList.remove('playing');
     if (activePlayBtn) activePlayBtn.textContent = '▶';
@@ -1128,6 +1138,7 @@ sharedAudio.addEventListener('ended', () => {
 });
 
 sharedAudio.addEventListener('pause', () => {
+  if (suppressPauseUi) return;
   if (!sharedAudio.ended && activePlayCard) {
     activePlayCard.classList.remove('playing');
     if (activePlayBtn) activePlayBtn.textContent = '▶';
@@ -1136,8 +1147,14 @@ sharedAudio.addEventListener('pause', () => {
   }
 });
 
+sharedAudio.addEventListener('error', () => {
+  stopActiveCard({ pauseAudio: false });
+});
+
 /* ================= BUILD WORK GRID ================= */
 const grid = document.getElementById('workGrid');
+const cardTimeEls = [];
+
 projects.forEach((p, i) => {
   const card = document.createElement('div');
   card.className = 'card';
@@ -1166,36 +1183,41 @@ projects.forEach((p, i) => {
 
   const playBtn = card.querySelector('.play-btn');
   const timeEl = card.querySelector('.wave-time');
+  cardTimeEls.push(timeEl);
 
-  const probe = new Audio(p.audio);
-  probe.preload = 'metadata';
-  probe.addEventListener('loadedmetadata', () => {
-    timeEl.textContent = formatTime(probe.duration);
-    p.duration = timeEl.textContent;
-  });
-  probe.addEventListener('error', () => {
-    timeEl.textContent = '—';
-  });
-
-  playBtn.addEventListener('click', (e) => {
+  playBtn.addEventListener('click', async (e) => {
     e.stopPropagation();
     if (activePlayCard === card && !sharedAudio.paused) {
       sharedAudio.pause();
       return;
     }
-    stopActiveCard();
-    const src = new URL(p.audio, window.location.href).href;
+    stopActiveCard({ pauseAudio: true });
+    const src = resolveMediaUrl(p.audio);
     if (sharedAudio.src !== src) {
-      sharedAudio.src = p.audio;
-      sharedAudio.load();
+      sharedAudio.src = src;
     }
-    sharedAudio.play().catch(() => {
-      stopActiveCard();
-    });
-    card.classList.add('playing');
-    playBtn.textContent = '❚❚';
-    activePlayCard = card;
-    activePlayBtn = playBtn;
+    try {
+      if (sharedAudio.readyState < HTMLMediaElement.HAVE_FUTURE_DATA) {
+        await new Promise((resolve, reject) => {
+          const cleanup = () => {
+            sharedAudio.removeEventListener('canplay', onCanPlay);
+            sharedAudio.removeEventListener('error', onError);
+          };
+          const onCanPlay = () => { cleanup(); resolve(); };
+          const onError = () => { cleanup(); reject(sharedAudio.error); };
+          sharedAudio.addEventListener('canplay', onCanPlay, { once: true });
+          sharedAudio.addEventListener('error', onError, { once: true });
+          sharedAudio.load();
+        });
+      }
+      await sharedAudio.play();
+      card.classList.add('playing');
+      playBtn.textContent = '❚❚';
+      activePlayCard = card;
+      activePlayBtn = playBtn;
+    } catch {
+      stopActiveCard({ pauseAudio: false });
+    }
   });
 
   // open case study
@@ -1203,6 +1225,36 @@ projects.forEach((p, i) => {
 
   grid.appendChild(card);
 });
+
+const metaAudio = new Audio();
+metaAudio.preload = 'metadata';
+
+async function loadTrackDurations(){
+  for (let i = 0; i < projects.length; i++) {
+    const p = projects[i];
+    const timeEl = cardTimeEls[i];
+    await new Promise((resolve) => {
+      const finish = () => {
+        metaAudio.removeEventListener('loadedmetadata', onMeta);
+        metaAudio.removeEventListener('error', onErr);
+        resolve();
+      };
+      const onMeta = () => {
+        timeEl.textContent = formatTime(metaAudio.duration);
+        p.duration = timeEl.textContent;
+        finish();
+      };
+      const onErr = () => {
+        timeEl.textContent = '—';
+        finish();
+      };
+      metaAudio.addEventListener('loadedmetadata', onMeta);
+      metaAudio.addEventListener('error', onErr);
+      metaAudio.src = resolveMediaUrl(p.audio);
+      metaAudio.load();
+    });
+  }
+}
 
 /* ================= MODAL ================= */
 const overlay = document.getElementById('modalOverlay');
@@ -1388,6 +1440,7 @@ if (reelVideo) {
 // re-measure once everything (fonts, layout) has fully settled
 window.addEventListener('load', () => {
   window.dispatchEvent(new Event('resize'));
+  loadTrackDurations();
 });
 </script>
 </body>
